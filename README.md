@@ -98,5 +98,7 @@ AppInspect needs `pip install splunk-appinspect` in a Python 3.9 to 3.12 environ
 ### Status
 
 - AppInspect `--mode precert --included-tags cloud`: 0 failures, 0 errors, 0 warnings (splunk-appinspect 4.4.0).
-- The extractions are tested with Python's `re` against the real samples. They have not been run in a Splunk instance, and the CIM Alerts mapping has not been checked with the CIM validation dashboards.
+- The extractions are tested with Python's `re` against the real samples.
+- Smoke-tested on 2026-12-01 in a local Splunk Enterprise 10.6.2 container: the built package was installed, the six `.hec.jsonl` samples were posted to `/services/collector/event`, and a search confirmed each sourcetype, `_time` from `occurredAt`, every field in the tables above, Splunk's own `source` left as `herd`, no `user` on an event with no actor, and `tag=alert` on negative outcomes only. No restart was needed.
+- Not checked: the CIM Alerts mapping against the CIM validation dashboards (the CIM add-on was not installed), the same JSON arriving from a file or a forwarder, and Splunk Cloud vetting.
 - Splunk's default (non-cloud) precert run warns that `check_for_updates = true` belongs to apps listed on Splunkbase. That is intended for the listing; set it to `false` for a private install.

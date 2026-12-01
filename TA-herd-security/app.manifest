@@ -30,9 +30,9 @@
       "uri": "https://www.apache.org/licenses/LICENSE-2.0"
     },
     "privacyPolicy": {
-      "name": null,
+      "name": "Herd Security Privacy Policy",
       "text": null,
-      "uri": null
+      "uri": "https://app.herdsecurity.io/privacy"
     },
     "releaseNotes": {
       "name": null,
